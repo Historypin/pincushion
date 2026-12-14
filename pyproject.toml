@@ -1,6 +1,6 @@
 [project]
 name = "pincushion"
-version = "0.6.0"
+version = "0.6.1"
 description = "An archiving tool for Historypin"
 readme = "README.md"
 requires-python = ">=3.11"

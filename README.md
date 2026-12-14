@@ -17,7 +17,9 @@ archive
 ├── index.html
 ├── index.jpg
 ├── map
+│   ├── basemap.js
 │   ├── index.html
+│   ├── leaflet
 │   └── pins.geojson
 ├── pins
 │   ├── 123
@@ -25,16 +27,28 @@ archive
 │   │   └── index.html
 │   ├── 1001
 │   │   ├── index.html
-│   │   └── media.mp3
+│   │   ├── media.mp3
+│   │   └── poster.jpg
 │   └── 2112
 │       ├── index.html
-│       └── media.mp4
+│       ├── media.mp4
+│       └── poster.jpg
 └── tags
     ├── index.html
     └── san francisco.html
 ```
 
-Each pin has its own directory, which contains its uploaded media (image, audio or video). The `data.json` file holds the records fetched from the Historypin API, exactly as the API returned them, and is used to build the static site.
+Each pin has its own directory, which contains its uploaded media (image, audio or video). Video and audio pins also get a `poster.jpg`, the thumbnail from the site the media came from. The `data.json` file holds the records fetched from the Historypin API, exactly as the API returned them, and is used to build the static site.
+
+Here is an archive of a collection of postcards from [SFO Museum](https://www.sfomuseum.org/), whose images are licensed [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Its front page shows the collection's pins:
+
+![The front page of an archive, with a grid of postcards of airports and aeroplanes](https://raw.githubusercontent.com/historypin/pincushion/main/docs/images/index.jpg)
+
+Each pin's page shows its media, description and details:
+
+![A pin's page, with a postcard of a TWA Constellation at San Francisco International Airport, its description, and details such as its date, location, licence and tags](https://raw.githubusercontent.com/historypin/pincushion/main/docs/images/pin.jpg)
+
+The pages use your browser's own fonts and colours, and follow its light or dark mode.
 
 ## Install
 
@@ -44,7 +58,7 @@ pincushion needs Python 3.11 or later.
 pip install pincushion
 ```
 
-pincushion uses [yt-dlp](https://github.com/yt-dlp/yt-dlp) to download video and audio. Sites like YouTube change often, and an old yt-dlp soon stops working with them, so upgrade it before making an archive:
+pincushion uses [yt-dlp](https://github.com/yt-dlp/yt-dlp) to download video and audio, and yt-dlp needs [ffmpeg](https://ffmpeg.org/) to convert them to MP4 and MP3. Install ffmpeg with your package manager, for example `brew install ffmpeg` or `apt install ffmpeg`. Sites like YouTube change often, and an old yt-dlp soon stops working with them, so upgrade it before making an archive:
 
 ```shell
 pip install --upgrade yt-dlp
@@ -57,7 +71,9 @@ Some media can't be downloaded at all, for example SoundCloud tracks the rights 
 pincushion needs a Historypin API key:
 
 1. Log in to Historypin and go to <https://historypin.org/api-keys/>.
-2. Click "Generate New Key" and copy the key. It's only shown once.
+2. Click "Generate API Key" and copy the key. It's only shown once.
+
+If you already have a key, "Generate New Key" replaces it, and the old key stops working straight away.
 
 API access is a feature that a Historypin admin turns on for your account. Without it, the API refuses your key and pincushion tells you so.
 
@@ -83,7 +99,24 @@ pincushion user --archive-path my-archive
 
 Open `my-archive/index.html` in your browser.
 
-The whole archive works offline, including the map, which draws coastlines and country borders from [Natural Earth](https://www.naturalearthdata.com/) data stored in the archive. When you serve the archive from a web server and you're online, the map also shows OpenStreetMap's street-level detail. OpenStreetMap's servers don't answer pages opened straight from a file. To serve the archive with Python:
+Create an archive of a collection and all its sub-collections, using the collection's ID (the number in its Historypin URL, as in `/collections/1234/`):
+
+```shell
+pincushion collection --collection-id 1234 --archive-path my-collection
+```
+
+### The map
+
+The archive works offline, but the map shows more when the archive is on a web server:
+
+- **Opened from a file** (a `file://` address, as when you double-click `index.html`), or offline, the map draws coastlines, lakes and country borders from [Natural Earth](https://www.naturalearthdata.com/) data stored in the archive. That's enough to see where the pins are, but there are no streets, so a pin's location link opens the map zoomed to its region.
+- **Served from a web server** and online, which includes putting the archive on the web, the map adds street-level detail from [OpenStreetMap](https://www.openstreetmap.org/), and a pin's location link zooms in to its street. OpenStreetMap's servers refuse pages opened from a file, so the archive only uses them when it's served.
+
+| Opened from a file | Served from a web server |
+| --- | --- |
+| ![The map opened from a file, showing the California coastline and clusters of pins](https://raw.githubusercontent.com/historypin/pincushion/main/docs/images/map-file.jpg) | ![The map served from a web server, showing the runways of San Francisco International Airport around a pin](https://raw.githubusercontent.com/historypin/pincushion/main/docs/images/map-served.jpg) |
+
+To serve an archive on your own computer with Python:
 
 ```shell
 cd my-archive
@@ -91,12 +124,6 @@ python3 -m http.server
 ```
 
 Then open <http://localhost:8000/>.
-
-Create an archive of a collection and all its sub-collections, using the collection's ID (the number in its Historypin URL, as in `/collections/1234/`):
-
-```shell
-pincushion collection --collection-id 1234 --archive-path my-collection
-```
 
 ### What your key can archive
 
@@ -111,11 +138,13 @@ Requests are rate limited (100 an hour for a regular key, 1000 for a staff key).
 
 ### Other commands
 
-- `pincushion regenerate --archive-path DIR` rebuilds the website from an existing archive's `data.json`, without fetching the data again.
+- `pincushion regenerate --archive-path DIR` rebuilds the website from an existing archive's `data.json`, without fetching the data again. It also downloads any media that's missing. Image links can expire, so pass your API key to let pincushion get fresh ones.
 - `pincushion media --archive-path DIR` downloads any media that's missing from an archive.
 - `pincushion user-data --output FILE` and `pincushion collection-data --collection-id N --output FILE` save the JSON without building a website.
 
 The commands that download video and audio accept `--cookie-file`, which is passed to [yt-dlp](https://github.com/yt-dlp/yt-dlp/wiki/FAQ#how-do-i-pass-cookies-to-yt-dlp).
+
+pincushion logs what it fetches and downloads, and any failures, to `pincushion.log` in the current directory.
 
 ## Upgrading from 0.5 or earlier
 

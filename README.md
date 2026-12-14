@@ -42,11 +42,11 @@ Each pin has its own directory, which contains its uploaded media (image, audio 
 
 Here is an archive of the [Shift Collective Network](https://historypin.org/collections/27616) collection, whose pins were contributed by community archives and licensed [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Its front page shows the collection's sub-collections:
 
-![The front page of an archive, with a grid of sub-collections such as La Historia Museum, Tibetan Freedom Concert 1996 and Warrior Women Project](https://raw.githubusercontent.com/historypin/pincushion/main/docs/images/index.jpg)
+![The front page of an archive, with a grid of sub-collections such as La Historia Museum, Tibetan Freedom Concert 1996 and Warrior Women Project](https://raw.githubusercontent.com/historypin/pincushion/main/docs/images/shift-collective-index.jpg)
 
 Each pin's page shows its media, description and details:
 
-![A pin's page, with a photograph of founding members of La Historia Museum in El Monte, its description, and details such as its date, location, creator, licence and tags](https://raw.githubusercontent.com/historypin/pincushion/main/docs/images/pin.jpg)
+![A pin's page, with a photograph of founding members of La Historia Museum in El Monte, its description, and details such as its date, location, creator, licence and tags](https://raw.githubusercontent.com/historypin/pincushion/main/docs/images/shift-collective-pin.jpg)
 
 The pages use your browser's own fonts and colours, and follow its light or dark mode.
 
@@ -114,7 +114,7 @@ The archive works offline, but the map shows more when the archive is on a web s
 
 | Opened from a file | Served from a web server |
 | --- | --- |
-| ![The map opened from a file, showing the Southern California coastline and clusters of pins](https://raw.githubusercontent.com/historypin/pincushion/main/docs/images/map-file.jpg) | ![The map served from a web server, showing the streets of El Monte around a pin](https://raw.githubusercontent.com/historypin/pincushion/main/docs/images/map-served.jpg) |
+| ![The map opened from a file, showing the Southern California coastline and clusters of pins](https://raw.githubusercontent.com/historypin/pincushion/main/docs/images/shift-collective-map-file.jpg) | ![The map served from a web server, showing the streets of El Monte around a pin](https://raw.githubusercontent.com/historypin/pincushion/main/docs/images/shift-collective-map-served.jpg) |
 
 To serve an archive on your own computer with Python:
 

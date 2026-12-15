@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>pincushion</title>
+    <meta name="description" content="pincushion turns your Historypin pins and collections into a small website you can open offline or put on the web.">
+    <meta property="og:title" content="pincushion">
+    <meta property="og:description" content="Keep your own copy of your Historypin pins and collections.">
+    <meta property="og:image" content="images/shift-collective-index.jpg">
+    <style>
+    /*
+      Uses the same quiet look as the archives pincushion makes: the reader's
+      own fonts and colours, light or dark.
+    */
+    :root {
+      color-scheme: light dark;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Charter,
+        "Bitstream Charter", Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+        sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      --rule: color-mix(in srgb, CanvasText 18%, Canvas);
+      --quiet: color-mix(in srgb, CanvasText 62%, Canvas);
+      --panel: color-mix(in srgb, CanvasText 5%, Canvas);
+      --accent: light-dark(#b4441c, #f0875e);
+      --measure: 40rem;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0 auto;
+      max-width: 68rem;
+      padding: 0 1rem;
+      background: Canvas;
+      color: CanvasText;
+      font-family: var(--serif);
+      font-size: 1.125rem;
+      line-height: 1.6;
+    }
+
+    a {
+      color: LinkText;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.15em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid LinkText;
+      outline-offset: 2px;
+    }
+
+    h1, h2, h3 {
+      font-weight: normal;
+      line-height: 1.2;
+    }
+
+    p {
+      max-width: var(--measure);
+      overflow-wrap: break-word;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* header */
+
+    .site {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 1.5rem;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 1rem 0 0.75rem;
+      border-bottom: 1px solid var(--rule);
+      font-family: var(--sans);
+      font-size: 0.95rem;
+    }
+
+    .site .name {
+      font-weight: 600;
+    }
+
+    .site nav {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    /* opening */
+
+    .intro {
+      padding: 3rem 0 2rem;
+    }
+
+    .intro h1 {
+      font-size: clamp(2.1rem, 6vw, 3.4rem);
+      margin: 0 0 1rem;
+      max-width: 20ch;
+      text-wrap: balance;
+    }
+
+    .intro h1 em {
+      color: var(--accent);
+      font-style: normal;
+    }
+
+    .intro .kicker {
+      font-family: var(--sans);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin: 0 0 0.75rem;
+    }
+
+    .intro .lede {
+      font-size: 1.3rem;
+      color: color-mix(in srgb, CanvasText 82%, Canvas);
+      margin: 0 0 1.75rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      align-items: center;
+      font-family: var(--sans);
+      font-size: 1rem;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 0.6rem 1.1rem;
+      border-radius: 0.4rem;
+      background: var(--accent);
+      color: Canvas;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    /* screenshots, framed like a browser window */
+
+    .shot {
+      margin: 0;
+      border: 1px solid var(--rule);
+      border-radius: 0.6rem;
+      overflow: hidden;
+      background: var(--panel);
+      box-shadow: 0 0.5rem 2rem color-mix(in srgb, CanvasText 10%, transparent);
+    }
+
+    .shot::before {
+      content: "";
+      display: block;
+      height: 1.6rem;
+      border-bottom: 1px solid var(--rule);
+      background:
+        radial-gradient(circle at 0.9rem 50%, var(--rule) 0.25rem, transparent 0.27rem),
+        radial-gradient(circle at 1.7rem 50%, var(--rule) 0.25rem, transparent 0.27rem),
+        radial-gradient(circle at 2.5rem 50%, var(--rule) 0.25rem, transparent 0.27rem);
+    }
+
+    figcaption, .caption {
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: var(--quiet);
+      margin-top: 0.6rem;
+    }
+
+    .hero-shot {
+      margin-bottom: 1rem;
+    }
+
+    /* sections */
+
+    section {
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--rule);
+    }
+
+    section > h2 {
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      margin: 0 0 1rem;
+    }
+
+    .features {
+      display: grid;
+      gap: 1.5rem 2.5rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+      margin: 1.5rem 0 2.5rem;
+    }
+
+    .features h3 {
+      font-size: 1.25rem;
+      margin: 0 0 0.35rem;
+    }
+
+    .features p {
+      margin: 0;
+    }
+
+    .pair {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+      align-items: start;
+    }
+
+    .pin-layout {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+    }
+
+    @media (max-width: 44rem) {
+      .pin-layout { grid-template-columns: 1fr; }
+    }
+
+    /* steps */
+
+    ol.steps {
+      list-style: none;
+      counter-reset: step;
+      padding: 0;
+      margin: 1.5rem 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.75rem;
+    }
+
+    ol.steps > li {
+      counter-increment: step;
+      position: relative;
+      padding-left: 3.5rem;
+    }
+
+    ol.steps > li::before {
+      content: counter(step);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-family: var(--sans);
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+    }
+
+    ol.steps h3 {
+      font-size: 1.25rem;
+      margin: 0.2rem 0 0.4rem;
+    }
+
+    ol.steps p {
+      margin: 0 0 0.6rem;
+    }
+
+    pre {
+      margin: 0 0 0.6rem;
+      padding: 0.8rem 1rem;
+      border-radius: 0.4rem;
+      background: var(--panel);
+      border: 1px solid var(--rule);
+      overflow-x: auto;
+      font-family: var(--mono);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.88em;
+    }
+
+    .note {
+      max-width: var(--measure);
+      padding: 1rem 1.25rem;
+      border-left: 3px solid var(--accent);
+      background: var(--panel);
+      font-size: 1rem;
+    }
+
+    .note p { margin: 0 0 0.5rem; }
+    .note p:last-child { margin: 0; }
+
+    ul.plain {
+      max-width: var(--measure);
+      padding-left: 1.2rem;
+    }
+
+    ul.plain li { margin-bottom: 0.5rem; }
+
+    footer {
+      padding: 2rem 0 3rem;
+      border-top: 1px solid var(--rule);
+      font-family: var(--sans);
+      font-size: 0.9rem;
+      color: var(--quiet);
+    }
+
+    footer p { max-width: none; margin: 0 0 0.5rem; }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <span class="name">pincushion</span>
+      <nav>
+        <a href="#how">Make an archive</a>
+        <a href="https://github.com/historypin/pincushion">GitHub</a>
+        <a href="https://pypi.org/project/pincushion/">PyPI</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="intro">
+        <p class="kicker">Websites go away.</p>
+        <h1>Keep your own copy of your <em>Historypin</em> pins.</h1>
+        <p class="lede">
+          pincushion turns your <a href="https://historypin.org">Historypin</a>
+          pins and collections into a small website of your own. Open it on
+          your computer without an internet connection, or put it on the
+          web.
+        </p>
+        <div class="actions">
+          <a class="button" href="#how">Make an archive</a>
+          <a href="#what">See what you get</a>
+        </div>
+      </div>
+
+      <figure class="shot hero-shot">
+        <img src="images/shift-collective-index.jpg" width="1280" height="900"
+             alt="The front page of an archive of the Shift Collective Network collection, with a grid of sub-collections such as La Historia Museum, Tibetan Freedom Concert 1996 and Warrior Women Project">
+      </figure>
+      <p class="caption">An archive of the Shift Collective Network collection, made with pincushion.</p>
+
+      <section id="what">
+        <h2>What you get</h2>
+        <p>
+          You get a folder of plain HTML and CSS, with the images, audio and
+          video beside it. It needs no framework, no server and no
+          Historypin, only a web browser, so it still opens years from now
+          on a thumb drive someone finds in a shoebox under the bed.
+        </p>
+
+        <div class="features">
+          <div>
+            <h3>Every pin, with its media</h3>
+            <p>Each pin gets its own page with its photo, audio or video, its description, date, place, creator and licence.</p>
+          </div>
+          <div>
+            <h3>Collections and tags</h3>
+            <p>Sub-collections stay inside their collections, and each tag has a page listing its pins.</p>
+          </div>
+          <div>
+            <h3>A map that works offline</h3>
+            <p>One map shows all your pins, drawing coastlines and borders from data inside the archive.</p>
+          </div>
+          <div>
+            <h3>The data, too</h3>
+            <p><code>data.json</code> holds the records Historypin's API sent back, unchanged, if you want to build something else from them.</p>
+          </div>
+        </div>
+
+        <div class="pin-layout">
+          <figure class="shot">
+            <img src="images/shift-collective-pin.jpg" width="1280" height="1430" loading="lazy"
+                 alt="A pin's page, with a photograph of founding members of La Historia Museum in El Monte, its description, and details such as its date, location, creator, licence and tags">
+          </figure>
+          <div>
+            <h3>A page for every pin</h3>
+            <p>
+              The pages stay plain. They use your browser's own fonts and
+              colours, and switch with its light or dark mode.
+            </p>
+            <p>
+              pincushion downloads video and audio too, from YouTube,
+              SoundCloud and the other sites your pins link to. Each video
+              becomes an MP4 file and each recording an MP3 inside the
+              archive, with the original's thumbnail as its poster, so they
+              play offline like everything else. If it can't fetch something,
+              the pin's page says so and links to the original.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="map">
+        <h2>The map</h2>
+        <p>
+          Open the map from the folder and it draws coastlines, lakes and
+          borders from data in the archive. Put the archive on a web server
+          and you get OpenStreetMap's streets as well.
+        </p>
+        <div class="pair">
+          <div>
+            <figure class="shot">
+              <img src="images/shift-collective-map-file.jpg" width="1280" height="730" loading="lazy"
+                   alt="The map opened from a file, showing the Southern California coastline and clusters of pins">
+            </figure>
+            <p class="caption">Opened from the folder, offline.</p>
+          </div>
+          <div>
+            <figure class="shot">
+              <img src="images/shift-collective-map-served.jpg" width="1280" height="730" loading="lazy"
+                   alt="The map served from a web server, showing the streets of El Monte around a pin">
+            </figure>
+            <p class="caption">On a web server, with OpenStreetMap.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="who">
+        <h2>Who it's for</h2>
+        <ul class="plain">
+          <li>Community archives and local history groups that want their own copy of their collections, or want to publish them on their own website.</li>
+          <li>Anyone with years of photos and stories on Historypin who wants them on their own computer.</li>
+        </ul>
+        <p>
+          pincushion runs from the command line. If you don't use one, hand
+          the three steps below to someone who does.
+        </p>
+      </section>
+
+      <section id="how">
+        <h2>Make an archive</h2>
+
+        <ol class="steps">
+          <li>
+            <h3>Install pincushion</h3>
+            <p>You need Python 3.11 or later, and <a href="https://ffmpeg.org/">ffmpeg</a> for video and audio.</p>
+            <pre><code>pip install pincushion</code></pre>
+          </li>
+          <li>
+            <h3>Get a Historypin API key</h3>
+            <p>
+              Log in to Historypin, go to
+              <a href="https://historypin.org/api-keys/">historypin.org/api-keys</a>
+              and click “Generate API Key”. A Historypin admin has to turn on
+              API access for your account, so ask one if the page turns you
+              away.
+            </p>
+            <pre><code>export HISTORYPIN_KEY=your-key-here</code></pre>
+          </li>
+          <li>
+            <h3>Make the archive</h3>
+            <p>Archive your own pins and collections:</p>
+            <pre><code>pincushion user --archive-path my-archive</code></pre>
+            <p>Or one collection and everything in it, using the number from its Historypin address:</p>
+            <pre><code>pincushion collection --collection-id 1234 --archive-path my-collection</code></pre>
+            <p>Then open <code>my-archive/index.html</code> in your browser.</p>
+          </li>
+        </ol>
+
+        <div class="note">
+          <p>
+            With a regular key you can archive your own pins and the
+            collections you own or manage. To archive someone else's pins, or
+            everyone's pins in a collection, you need a staff key.
+          </p>
+          <p>
+            pincushion leaves out comments and tours for now, because
+            Historypin's API doesn't provide them.
+          </p>
+        </div>
+
+        <p>
+          The <a href="https://github.com/historypin/pincushion#readme">full
+          instructions</a> cover the other commands, rate limits, and serving
+          an archive on the web.
+        </p>
+      </section>
+
+      <section id="about">
+        <h2>Where it came from</h2>
+        <p>
+          pincushion came out of <em>Modeling Sustainable Futures</em>, a
+          <a href="https://www.shiftcollective.us/ffdw">Shift Collective</a>
+          project looking at how community archives on Historypin can last.
+          The Filecoin Foundation for a Decentralized Web funds the project,
+          and the Flickr Foundation's
+          <a href="https://www.flickr.org/category/projects/data-lifeboat/">Data Lifeboat</a>
+          inspired the idea.
+        </p>
+        <p>
+          The <a href="https://inkdroid.org/2024/10/20/pincushion/">blog post
+          that introduced it</a> explains the thinking behind it.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        pincushion is open source.
+        <a href="https://github.com/historypin/pincushion">Source on GitHub</a> ·
+        <a href="https://github.com/historypin/pincushion/issues">Report a problem</a>
+      </p>
+      <p>
+        Screenshots show pins from the Shift Collective Network collection,
+        contributed by community archives and licensed
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.
+      </p>
+    </footer>
+  </body>
+</html>

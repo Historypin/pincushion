@@ -360,8 +360,8 @@
             <p>Sub-collections stay inside their collections, and each tag has a page listing its pins.</p>
           </div>
           <div>
-            <h3>A map that works offline</h3>
-            <p>One map shows all your pins, drawing coastlines and borders from data inside the archive.</p>
+            <h3>All your pins on a map</h3>
+            <p>Opened from the folder, the map shows only coastlines and country borders. Put the archive on a web server and it adds streets from OpenStreetMap.</p>
           </div>
           <div>
             <h3>The data, too</h3>
@@ -395,9 +395,11 @@
       <section id="map">
         <h2>The map</h2>
         <p>
-          Open the map from the folder and it draws coastlines, lakes and
-          borders from data in the archive. Put the archive on a web server
-          and you get OpenStreetMap's streets as well.
+          Opened from the folder, or with no internet connection, the map
+          draws only coastlines, lakes and country borders from data stored
+          in the archive. You can see which part of the world a pin is in,
+          but not its street. Put the archive on a web server, and while
+          you're online the map adds street detail from OpenStreetMap.
         </p>
         <div class="pair">
           <div>
@@ -405,14 +407,14 @@
               <img src="images/shift-collective-map-file.jpg" width="1280" height="730" loading="lazy"
                    alt="The map opened from a file, showing the Southern California coastline and clusters of pins">
             </figure>
-            <p class="caption">Opened from the folder, offline.</p>
+            <p class="caption">Opened from the folder: coastlines and borders only.</p>
           </div>
           <div>
             <figure class="shot">
               <img src="images/shift-collective-map-served.jpg" width="1280" height="730" loading="lazy"
                    alt="The map served from a web server, showing the streets of El Monte around a pin">
             </figure>
-            <p class="caption">On a web server, with OpenStreetMap.</p>
+            <p class="caption">On a web server and online: streets from OpenStreetMap.</p>
           </div>
         </div>
       </section>
@@ -435,7 +437,13 @@
         <ol class="steps">
           <li>
             <h3>Install pincushion</h3>
-            <p>You need Python 3.11 or later, and <a href="https://ffmpeg.org/">ffmpeg</a> for video and audio.</p>
+            <p>
+              You need Python 3.11 or later, and
+              <a href="https://ffmpeg.org/">ffmpeg</a>, which pincushion uses
+              to save video and audio as MP4 and MP3. You only need these to
+              make an archive. Anyone looking at it later needs only a web
+              browser.
+            </p>
             <pre><code>pip install pincushion</code></pre>
           </li>
           <li>
